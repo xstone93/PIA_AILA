@@ -17,6 +17,31 @@ services:
       - "traefik.http.routers.pia.tls.certresolver=myresolver"
       - "traefik.http.services.pia.loadbalancer.server.port=8501"
 
+  analysis:
+    build: .
+    container_name: pia_aila_analysis
+    restart: unless-stopped
+    command:
+      - streamlit
+      - run
+      - session_dashboard.py
+      - --server.address=0.0.0.0
+      - --server.port=8502
+      - --server.headless=true
+      - --server.baseUrlPath=analysis
+    networks:
+      - proxy-network
+    volumes:
+      - ./data:/app/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.analysis.rule=Host(`pia.codislab.hcc.tugraz.at`) && (Path(`/analysis`) || PathPrefix(`/analysis/`))"
+      - "traefik.http.routers.analysis.priority=100"
+      - "traefik.http.routers.analysis.entrypoints=websecure"
+      - "traefik.http.routers.analysis.tls.certresolver=myresolver"
+      - "traefik.http.routers.analysis.service=analysis"
+      - "traefik.http.services.analysis.loadbalancer.server.port=8502"
+
 networks:
   proxy-network:
     external: true
