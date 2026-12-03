@@ -13,9 +13,11 @@ Zur Wiederholung hier die wichtigsten Begriffe:
 
 Überlege dir zunächst, wie du A, B und C beantworten würdest. Unten findest du dann die Lösungen.
 
-A. Wie viele Verbindungslinien hat dieser Baum? 
-B. Betrachte eine einzelne Verbindungslinie. Wie oft geht Robo über diese Verbindungslinie, wenn er beide Batterien einsammelt und wieder zum Startpunkt zurückkehrt? Begründe deine Antwort.
-C. Was ist die Gesamtdistanz, die Robo in diesem Baum zurücklegt?
+- A. Wie viele Verbindungslinien hat dieser Baum? 
+  
+- B. Betrachte eine einzelne Verbindungslinie. Wie oft geht Robo über diese Verbindungslinie, wenn er beide Batterien einsammelt und wieder zum Startpunkt zurückkehrt? Begründe deine Antwort.
+ 
+- C. Was ist die Gesamtdistanz, die Robo in diesem Baum zurücklegt?
 
 <details>
 <summary>A. Wie viele Verbindungslinien hat dieser Baum?</summary>

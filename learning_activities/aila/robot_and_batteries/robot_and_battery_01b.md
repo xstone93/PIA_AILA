@@ -1,12 +1,13 @@
 ### Aufgabe
 
-Erkläre AILA zunächst, was Dekomposition im Computational Thinking bedeutet. Übertrage das Konzept anschließend auf das „Roboter und Batterien“-Problem und hilf AILA dabei, das Problemszenario zu analysieren. 
+Erkläre AILA zunächst, was man generell unter Problemformulierung im Computational Thinking versteht. 
 
 **Deine Erklärung sollte folgende Punkte beinhalten:**
 
-- Was man unter Dekomposition im Computational Thinking versteht. 
-- Dass man bei der Dekomposition Elemente/Ressourcen, Regeln und Einschränkungen sowie mögliche Ergebnisse identifiziert.
+- Was man unter Problemformulierung im Computational Thinking versteht.
+- Welche Aspekte eines Problems dabei identifiziert werden können.
 - Frage nach, ob AILA alles verstanden hat.
+
 
 **Stelle AILA nach deiner Erklärung diese Fragen:**
 
