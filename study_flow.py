@@ -12,6 +12,8 @@ CONFIG_FILE = STUDY_ROOT / "config.json"
 GROUPS = {
     "A": ["pia_robot_and_batteries", "aila_cables_and_tester"],
     "B": ["pia_cables_and_tester", "aila_robot_and_batteries"],
+    "C": ["aila_cables_and_tester", "pia_robot_and_batteries"],
+    "D": ["aila_robot_and_batteries", "pia_cables_and_tester"],
 }
 
 
@@ -66,7 +68,7 @@ def load_study():
 
 def readiness_errors(snapshot, group):
     if group not in GROUPS:
-        return ["Bitte wähle Gruppe A oder B."]
+        return ["Bitte wähle eine gültige Studiengruppe."]
     keys = ["pre_study", *snapshot["config"]["groups"][group]]
     return [snapshot["errors"][key] for key in keys if key in snapshot["errors"]]
 

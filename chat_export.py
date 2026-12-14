@@ -47,11 +47,11 @@ def chat_markdown(activity, state, participant_code=None):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_chat_download(activity, state, key="download_chat", *, participant_code=None):
+def render_chat_download(activity, state, key="download_chat", *, participant_code=None, disabled=False):
     filename = re.sub(r"[^a-zA-Z0-9_-]", "_", activity.get("activity_id", "chat"))
     st.download_button(
         "Chat herunterladen",
         data=chat_markdown(activity, state, participant_code=participant_code).encode("utf-8"),
         file_name=f"{filename}_chat.md", mime="text/markdown; charset=utf-8",
-        key=key, on_click="ignore", disabled=not state.get("messages"),
+        key=key, on_click="ignore", disabled=disabled or not state.get("messages"),
     )

@@ -26,11 +26,18 @@ def render_study(snapshot, state, save):
             save(updated)
             st.rerun()
     elif phase == "enrollment":
+        # URL values are initial suggestions; never overwrite edits on reruns.
+        query_group = st.query_params.get("group")
+        groups = list(snapshot["config"]["groups"])
+        st.session_state.setdefault("study_group", query_group if query_group in groups else None)
+        st.session_state.setdefault("participant_code", st.query_params.get("code", ""))
         st.header("Anmeldung zur Studie")
         st.write("Gruppe A: PIA Roboter und Batterien → AILA Kabel und Tester")
         st.write("Gruppe B: PIA Kabel und Tester → AILA Roboter und Batterien")
+        st.write("Gruppe C: AILA Kabel und Tester → PIA Roboter und Batterien")
+        st.write("Gruppe D: AILA Roboter und Batterien → PIA Kabel und Tester")
         with st.form("enrollment"):
-            group = st.selectbox("Zugewiesene Gruppe", ["A", "B"], index=None, key="study_group")
+            group = st.selectbox("Zugewiesene Gruppe", groups, index=None, key="study_group")
             code = st.text_input("Teilnahmecode", key="participant_code")
             submitted = st.form_submit_button("Anmeldung abschließen")
         if group and readiness_errors(snapshot, group):

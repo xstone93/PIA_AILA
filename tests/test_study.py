@@ -65,22 +65,27 @@ class StudyFlowTest(unittest.TestCase):
         snapshot = ready_snapshot()
         state = flow.initial_study_state()
         state["phase"] = "enrollment"
-        for group, code in ((None, "abc"), ("C", "abc"), ("A", " ")):
+        for group, code in ((None, "abc"), ("Z", "abc"), ("A", " ")):
             with self.assertRaises(ValueError):
                 flow.enroll(snapshot, state, group, code)
         enrolled = flow.enroll(snapshot, state, "A", "abc")
         with self.assertRaises(ValueError):
             flow.enroll(snapshot, enrolled, "B", "def")
+        unready = flow.load_study()
+        unready["errors"]["pia_robot_and_batteries"] = "Aktivität ist noch ein Entwurf"
         with self.assertRaises(ValueError):
-            flow.enroll(flow.load_study(), state, "A", "abc")
+            flow.enroll(unready, state, "A", "abc")
         self.assertIsNone(state["group"])
 
     def test_real_content_readiness_and_relative_paths(self):
         registry.validate_activity(registry.load_activity())
         registry.validate_activity(registry.load_activity("pia_cables_and_tester"))
-        for activity_id in ("pia_robot_and_batteries", "aila_cables_and_tester"):
-            with self.assertRaises(ValueError):
-                registry.validate_activity(registry.load_activity(activity_id))
+        registry.validate_activity(registry.load_activity("aila_cables_and_tester"))
+        registry.validate_activity(registry.load_activity("pia_robot_and_batteries"))
+        draft = registry.load_activity("pia_robot_and_batteries")
+        draft["status"] = "draft"
+        with self.assertRaises(ValueError):
+            registry.validate_activity(draft)
         broken = registry.load_activity()
         broken["tasks"][0]["intro_sequence"] = ["missing.md"]
         with self.assertRaisesRegex(ValueError, "missing.md"):
@@ -166,6 +171,65 @@ class RoleTest(unittest.TestCase):
 
 
 class StudyUITest(unittest.TestCase):
+    def test_configuration_error_is_not_reported_as_missing_session(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            session_store, "DB_PATH", Path(temp) / "sessions.sqlite3"
+        ), patch("study_flow.load_study", side_effect=ValueError("Ungültige Gruppen")):
+            app = AppTest.from_file(APP).run()
+        self.assertFalse(app.exception)
+        self.assertIn("Konfiguration", app.error[0].value)
+        self.assertNotIn("Sitzung wurde nicht gefunden", app.error[0].value)
+
+    def test_configured_groups_can_be_prefilled(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            session_store, "DB_PATH", Path(temp) / "sessions.sqlite3"
+        ):
+            for group in ("C", "D"):
+                app = AppTest.from_file(APP)
+                app.query_params["group"] = group
+                app.run()
+                self.assertFalse(app.exception)
+                self.assertFalse(app.error)
+                app.button(key="welcome_next").click().run()
+                self.assertFalse(app.exception)
+                self.assertEqual(app.selectbox(key="study_group").value, group)
+
+    def test_query_parameters_prefill_enrollment_and_allow_edits(self):
+        snapshot = ready_snapshot()
+        with patch("study_flow.load_study", return_value=snapshot):
+            app = AppTest.from_file(APP)
+            app.query_params.update(group="A", code="001234")
+            app.run()
+        token = app.query_params["session"]
+        if isinstance(token, list):
+            token = token[0]
+        app.button(key="welcome_next").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="study_group").value, "A")
+        self.assertEqual(app.text_input(key="participant_code").value, "001234")
+        self.assertEqual(session_store.SessionStore().load(token)[1]["phase"], "enrollment")
+        app.selectbox(key="study_group").select("B")
+        app.text_input(key="participant_code").set_value("edited-code")
+        app.run()
+        self.assertEqual(app.selectbox(key="study_group").value, "B")
+        self.assertEqual(app.text_input(key="participant_code").value, "edited-code")
+        app.button[0].click().run()
+        saved = session_store.SessionStore().load(token)[1]
+        self.assertEqual((saved["group"], saved["participant_code"]), ("B", "edited-code"))
+        self.assertEqual(saved["phase"], "pre_survey")
+
+    def test_invalid_or_missing_query_group_leaves_selection_empty(self):
+        for group in (None, "Z"):
+            with self.subTest(group=group):
+                app = AppTest.from_file(APP)
+                if group is not None:
+                    app.query_params["group"] = group
+                app.run()
+                app.button(key="welcome_next").click().run()
+                self.assertFalse(app.exception)
+                self.assertIsNone(app.selectbox(key="study_group").value)
+                self.assertEqual(app.text_input(key="participant_code").value, "")
+
     def test_downloads_in_all_study_phases_include_enrolled_participant_id(self):
         snapshot = ready_snapshot()
         for phase in ("activity", "post_survey", "completed"):
@@ -202,8 +266,11 @@ class StudyUITest(unittest.TestCase):
         self.assertFalse(app.exception)
         return app
 
-    def test_default_study_is_blocked_without_showing_drafts(self):
-        app = AppTest.from_file(APP).run()
+    def test_unready_study_is_blocked_without_showing_drafts(self):
+        snapshot = flow.load_study()
+        snapshot["errors"]["pia_robot_and_batteries"] = "Aktivität ist noch ein Entwurf"
+        token = session_store.SessionStore().create(snapshot, flow.initial_study_state())
+        app = self.resume(token)
         self.assertFalse(app.exception)
         self.assertTrue(app.button(key="welcome_next"))
         app.button(key="welcome_next").click().run()

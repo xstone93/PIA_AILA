@@ -12,4 +12,4 @@ A. Überprüfe beide Formeln am Beispielbaum. Führen beide Formeln zum selben E
 
 B. Wie kann man dies begründen?
 
-Prüfe, ob AILA richtig geantwortet hat, und gib Feedback. Wenn du der Meinung bist, dass AILA alles verstanden hat, kannst du die Aufgabe abschließen.
+Prüfe, ob AILA richtig geantwortet hat, und gib Feedback. Wenn du der Meinung bist, dass AILA alles verstanden hat, kannst du die Lerneinheit abschließen.

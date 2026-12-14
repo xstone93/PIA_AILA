@@ -4,7 +4,9 @@
   "completion": "completion.md",
   "groups": {
     "A": ["pia_robot_and_batteries", "aila_cables_and_tester"],
-    "B": ["pia_cables_and_tester", "aila_robot_and_batteries"]
+    "B": ["pia_cables_and_tester", "aila_robot_and_batteries"],
+    "C": ["aila_cables_and_tester", "pia_robot_and_batteries"],
+    "D": ["aila_robot_and_batteries", "pia_cables_and_tester"]
   },
   "pre_study": {"markdown": "questionnaire.md", "survey_url": "https://example.org"},
   "post_activity": {
@@ -12,5 +14,6 @@
     "aila_robot_and_batteries": {"markdown": "questionnaire.md", "survey_url": "https://example.org"},
     "pia_cables_and_tester": {"markdown": "questionnaire.md", "survey_url": "https://example.org"},
     "aila_cables_and_tester": {"markdown": "questionnaire.md", "survey_url": "https://example.org"}
-  }
+  },
+  "post_study": {"markdown": "questionnaire.md", "survey_url": "https://example.org"}
 }

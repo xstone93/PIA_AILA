@@ -149,3 +149,39 @@ Get-Content data/model_diagnostics.jsonl -Encoding utf8 |
 AILA records `response_generated` with its section and reply. There are no AILA rejection or completion classifications. PIA records validator reasons, retries and completion explanations. Records contain participant text and internal model content: they stay in the git-ignored `data/` directory, are excluded from the learner UI and chat export, and are not automatically deleted. No credentials or session identifiers are added by the recorder. Delete diagnostic files when no longer needed. Disable collection with `Remove-Item Env:AILA_DIAGNOSTICS`, then restart Streamlit.
 
 New AILA robot sessions use one conversation entry per section with flexible teaching guidance. Sections and left-panel materials are unchanged. Saved sessions retain their original snapshot; legacy silent explanation/application entries are made available together in the prompt and no longer gate navigation. No stored sessions are migrated or rewritten. For a clean comparison with the new content, start a **new preview session**.
+
+## Session-Dashboard für die Studienauswertung
+
+Das separate Dashboard liest `data/sessions.sqlite3` und `data/preview_sessions.sqlite3`
+(hier ist `sessions.sqlite3` der tatsächliche Dateiname). Start aus dem Repository:
+
+```powershell
+python -m streamlit run session_dashboard.py --server.address 127.0.0.1 --server.port 8502
+```
+
+Die Forschungsansicht gehört nicht zur Teilnehmer-App und hat keine eigene Anmeldung.
+Sie sollte lokal oder hinter einem geschützten Zugang betrieben werden. Sie zeigt alle
+aktuell gespeicherten Sessions, keine Live-Anwesenheit. Mit **Daten aktualisieren** werden
+die Daten erneut gelesen; es werden keine Sessions angelegt, migriert oder verändert.
+
+Filter: Studie/Preview, Studienphase, Gruppe sowie Teilnahmecode oder Session-ID.
+Diagramme zeigen Phasen, Nachrichten je Agent/Datenquelle und Session-Neuanlagen pro Tag.
+Die Einzelansicht zeigt beide Studienaktivitäten mit Aufgabenüberschriften, vollständigen
+Gesprächen, Zeitstempeln, Versionsständen und dem gespeicherten Zustand.
+
+ZIP-Exporte sind für die gefilterte Auswahl oder eine einzelne Session möglich:
+
+- `sessions.csv`: Metadaten und Nachrichtenzahlen pro Session.
+- `messages.csv`: eine Zeile je Nachricht mit Teilnahmecode, Gruppe, Aufgabe, Agent,
+  Reihenfolge, UTC-Zeit, Inhalt, Version und sämtlichen ursprünglichen Nachrichtenfeldern.
+- `transcripts/*.md`: lesbare Gesprächsverläufe mit Aufgabenüberschriften.
+- `sessions.json`: vollständige Snapshots und Zustände einschließlich Studienkonfiguration,
+  Checkpoints und vorhandenen Bewertungsmetadaten; mit Exportdatum und Schema-Version.
+- `README.txt`: Hinweise zu Verknüpfung, Zeiten und Grenzen der Daten.
+
+Die Kombination `source` + `session_id` identifiziert eine Session über beide Datenbanken.
+Fehlende historische Zeitstempel werden nicht erfunden. Die Zeitspanne zwischen Anlage
+und letzter Änderung ist keine aktive Lernzeit. Externe Survey-Antworten und dateibasierte
+Bilder/Markdown-Materialien sind nicht im Export enthalten. CSV schützt vor Tabellenformeln;
+JSON erhält Originaltexte unverändert. Exporte enthalten vertrauliche Gesprächsinhalte,
+Teilnahmecodes und Session-IDs, die auch als Zugangsschlüssel zur Teilnehmer-App dienen.

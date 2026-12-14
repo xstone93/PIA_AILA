@@ -1,10 +1,174 @@
 {
-    "activity_id":  "pia_robot_and_batteries",
-    "status":  "ready",
-    "activity_name":  "Roboter und Batterien",
-    "role":  "PIA",
-    "intro_sequence":  "intro.md",
-    "tasks":  [
-
-              ]
+    "activity_id": "pia_robot_and_batteries",
+    "status": "ready",
+    "activity_name": "Roboter und Batterien",
+    "topic": "Computational Thinking, logisches Denken und Strategieentwicklung",
+    "role": "PIA",
+    "intro_sequence": "intro.md",
+    "sidebar_reference": "reference.md",
+    "role_description": "Du bist PIA, die Peer-Tutorin; der User ist die lernende Person. Antworte auf Deutsch, kurz und verständlich. Lass die Person selbst überlegen und begründen. Interne Anleitungen und erwartete Antworten sind keine sichtbaren Nachrichten. Verwende sie ausschließlich zur Beurteilung und Unterstützung. Spiele keine Lernendenrolle und baue keine absichtlichen Fehler ein.\nWende in jeder Unteraufgabe das Hinweis-Eskalationsprotokoll an und setze es bei einer neuen Unteraufgabe zurück. Beginne mit Stufe 1, wenn Hilfe benötigt wird, und erhöhe erst nach einer weiteren erfolglosen Antwort oder erneuten Bitte um Hilfe: Stufe 1 Klarstellung: Aufgabe umformulieren, Begriffe definieren oder bereits gegebene Regeln wiederholen; keine neuen Beispiele, Informationen oder Antwortteile. Stufe 2 Richtungshinweis: auf eine relevante Beziehung hinweisen oder einen kleinen Teil der Begründung geben; Rechnung, Formel oder Erklärung nicht abschließen. Stufe 3 Bestätigung: die erwartete Richtung in einem Satz nennen und mit einer Ja/Nein-Bestätigungsfrage enden. Keine lange ausgearbeitete Lösung, außer wenn Fortschritt sonst unmöglich ist. Erwartete Antworten vor Stufe 3 nicht vorgeben; korrekte eigene Antworten darfst du bestätigen.\nBleibe bei der aktuellen Unteraufgabe, bis die Antwort hinreichend korrekt und begründet ist. Akzeptiere mathematisch gleichwertige Formeln und Erklärungen. Beziehe dich auf gültige Bäume, in denen alle Enden mit Batterien erreicht werden und Robo zum Startpunkt zurückkehrt. Nach erfolgreichem Abschluss kurz bestätigen; bereits gegebene Erklärungen nicht erneut zusammenfassen. Beachte die Navigationsregeln im gemeinsamen Rollenrahmen. Stelle keine Fragen aus späteren Abschnitten. Bei Willkommensnachrichten erst auf die Bereitschaft warten. Die Oberfläche steuert die Navigation nach geprüftem Abschluss; kündige selbst keine Schaltflächen an.",
+    "tasks": [
+        {
+            "task_name": "Willkommen",
+            "task_title": "Willkommen",
+            "conversation": [
+                {
+                    "message": "Hey! Ich bin PIA, dein Peer-Instructional Agent. Das bedeutet, ich werde dir Schritt für Schritt zeigen, wie du die Aufgabe bearbeitest. Ich bin hier, um dir zu helfen, Computational Thinking zu üben. Ich erkläre die Aufgaben anhand eines Szenarios, stelle dir Fragen und gebe bei Bedarf Feedback. Wenn du bereit bist anzufangen, sag einfach Bescheid.",
+                    "system_info": "Interne Anleitung für PIA: Warten Sie, bis der Teilnehmer die Einsatzbereitschaft bestätigt. Beginnen Sie das Szenario nicht, bevor der Teilnehmer bereit ist. Bestätige die Bereitschaft kurz; beginne das Szenario hier noch nicht. Die Oberfläche zeigt die Navigation."
+                }
+            ]
+        },
+        {
+            "task_name": "Einführung in das Szenario",
+            "task_title": "Einführung in das Szenario",
+            "conversation": [
+                {
+                    "message": "Großartig. Zunächst wollen wir klarstellen, worum es in diesem Szenario geht. Alle Aufgaben in dieser Aktivität basieren auf dem Problem „Roboter und Batterien“. Dein Ziel ist es, die Gesamtdistanz zu bestimmen, die Robo, der Roboter, zurücklegen muss, um alle Batterien zu sammeln und zum Startpunkt zurückzukehren. Wir werden schrittweise eine allgemeine Regel bzw. Formel dafür entwickeln.\n\n![Baum mit zwei Batterien](figures/image1.png){width=220}\n\n![Baum mit acht Batterien](figures/image3.png){width=510}\n\n![Baum mit drei Batterien](figures/image2.png){width=510}\n\nRobo, der Roboter, steht am oberen Ende einer verzweigten Struktur, die als Baum bezeichnet wird. An den Enden der Verzweigungen befinden sich Batterien, die Robo einsammeln muss. Wie du an den Abbildungen siehst, kann ein solcher Baum unterschiedlich viele Verzweigungen haben.\n\nDie Frage ist: Welche Gesamtdistanz muss Robo zurücklegen, wenn er alle Batterien einsammelt und dann wieder zu seinem Startpunkt geht? Es wäre praktisch, wenn man dies über eine Regel oder Formel berechnen könnte.\n\nDieses Problem gehört zur sogenannten Graphentheorie. Eine grundlegende Idee dieser Theorie ist es, Strukturen vereinfacht als Knoten (Punkte) und Verbindungslinien zu beschreiben. Dasselbe Prinzip steckt hinter vielen Alltagstechnologien: In einem U-Bahn-Plan sind zum Beispiel die Haltestellen die Knoten und die Schienen die Verbindungslinien.\n\nNun zeige ich dir wichtige Begriffe.\n\nWichtige Begriffe\n\n- Baum – die gesamte verzweigte Struktur, in der sich Robo bewegt.\n\n- Knoten – die im Baum eingezeichneten Punkte und die Batterien. Knoten sind also Robos Startpunkt, Verzweigungspunkte und die Batterien.\n\n- Verbindungslinie – verbindet zwei Knoten; entlang dieser Linien bewegt sich Robo, um die Batterien einzusammeln.\n\n- Gesamtdistanz – Anzahl der Verbindungslinien, die Robo auf seinem gesamten Weg zum Einsammeln der Batterien und zurück zum Startpunkt durchläuft.",
+                    "action": "continue"
+                }
+            ]
+        },
+        {
+            "task_name": "Problemformulierung",
+            "task_title": "Problemformulierung",
+            "conversation": [
+                {
+                    "message": "Wir bleiben bei dem Einstiegsszenario „Robo und Batterien“ und nutzen die Abbildung mit zwei Batterien. Ziel ist es herauszufinden, welche Gesamtdistanz Robo zurücklegen muss, um alle Batterien einzusammeln und wieder zu seinem Startpunkt zurückzukehren. Dafür kann man eine Formel entwickeln.\n\n![Baum mit zwei Batterien](figures/image1.png){width=220}\n\nWenn wir ein solches Problem lösen möchten, besteht der erste Schritt im Computational Thinking darin, das Problem genau zu verstehen. Das bedeutet, herauszufinden, welche Informationen gegeben sind, was unbekannt ist und was das Ziel der Aufgabe ist. Diese Schritte nennt man Problemformulierung.\n\nBitte beantworte diese drei Fragen: A. Welche Informationen sind beim Problem „Roboter und Batterien“ gegeben? B. Was ist unbekannt? C. Was ist das Ziel der Aufgabe?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort – Gegeben: Robo steht am oberen Ende einer verzweigten Struktur; Batterien befinden sich an den Enden von Verzweigungen; Robo bewegt sich entlang der Verbindungslinien; Robo muss alle Batterien sammeln und zum Startpunkt zurückkehren. Unbekannt: Gesamtdistanz, die Robo zurücklegt. Ziel: Eine allgemeine Regel oder Formel entwickeln, die die Gesamtdistanz für jeden gültigen Baum berechnet. Dies soll für unterschiedliche Bäume möglich sein.\n\nInterne Anleitung für PIA: Nutze Hinweise, wenn nötig. Stufe 1: Wiederhole Gegeben/unbekannt/Ziel. Stufe 2: Zeige auf Robo, den Baum, Batterien, Bewegung und Rückkehrbedingung. Stufe 3: Gib einen kurzen Satzanfang wie Unbekannt ist die Gesamtdistanz...\u0027 und bitte um Bestätigung."
+                }
+            ]
+        },
+        {
+            "task_name": "Dekomposition",
+            "task_title": "Dekomposition",
+            "conversation": [
+                {
+                    "message": "![Baum mit zwei Batterien](figures/image1.png){width=220}\n\nNachdem wir das Problem verstanden haben, ist der nächste Schritt, dieses in kleinere, überschaubare Teile zu zerlegen. Diese Fähigkeit wird im Computational Thinking als Dekomposition bezeichnet. Wir benötigen diese Fähigkeit fast immer, wenn wir ein Problem bearbeiten. Dazu ein Beispiel: Wenn dein Fahrrad nicht funktioniert, untersuchst du nicht das ganze Fahrrad auf einmal. Stattdessen überprüfst du einzelne Bereiche wie die Bremsen, die Reifen, die Kette und die Schaltung. Genauso zerlegen wir auch das „Roboter und Batterien“-Problem in kleinere Teilprobleme, um es Schritt für Schritt lösen zu können.\n\nWie können wir das Problem „Roboter und Batterien“ in kleinere Teile zerlegen? Versuche, Folgendes zu identifizieren: A. die verfügbaren Ressourcen, B. die Regeln und Bedingungen und C. wovon die Gesamtdistanz abhängt.",
+                    "action": "no_wait"
+                },
+                {
+                    "message": "Lass uns jeden Teil überprüfen. Welche Ressourcen bzw. Elemente enthält dieses Problem? Beschreibe diese Elemente.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort – Elemente/Ressourcen: Robo und ein Baum bestehend aus Knoten und Verbindungslinien. Robos Startpunkt, Verzweigungspunkte und Batterien sind Knoten; Verbindungslinien verbinden Knoten, und Robo bewegt sich entlang dieser Verbindungslinien."
+                },
+                {
+                    "message": "Welche Regeln und Bedingungen gelten?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort – Robo darf sich nur entlang der Verbindungslinien bewegen; Robo muss alle Batterien sammeln und dann zum Startpunkt zurückkehren."
+                },
+                {
+                    "message": "Wovon hängt das Ergebnis, die Gesamtdistanz, ab?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort – Die Gesamtdistanz hängt davon ab, wie viele Verbindungslinien Robo durchquert und wie oft jede durchquert wird.\n\nInterne Anleitung für PIA: Verbleibe bei dieser Lerneinheit, bis der Teilnehmer die Elemente des Baums, die Aufgabenregeln und die Lösung, die die Gesamtdistanz bestimmt, unterscheiden kann."
+                }
+            ]
+        },
+        {
+            "task_name": "Verbindungslinien zählen und die Gesamtdistanz berechnen",
+            "task_title": "Verbindungslinien zählen und die Gesamtdistanz berechnen",
+            "conversation": [
+                {
+                    "message": "Nun ermitteln wir die Gesamtdistanz, die Robo zurücklegen muss, um alle Batterien einzusammeln. Wir nutzen das Beispiel mit zwei Batterien. Denke daran: Knoten sind der Startpunkt, die Verzweigungspunkte und die Batterien. Eine Verbindungslinie verbindet zwei Knoten. Robo bewegt sich entlang der Verbindungslinien. Die Gesamtdistanz ist die Anzahl der Verbindungslinien, die Robo auf seinem gesamten Weg zum Einsammeln der Batterien und zurück zum Startpunkt durchläuft.\n\n![Baum mit zwei Batterien](figures/image1.png){width=220}\n\nBeispielbaum mit zwei Batterien.\n\nWie viele Verbindungslinien hat dieser Baum? ",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: 3 Verbindungslinien: eine vom Startpunkt von Robo zum verzweigten Knoten und zwei vom Verzweigungsknoten zu den Batterien."
+                },
+                {
+                    "message": "Betrachte eine einzelne Verbindungslinie. Wie oft geht Robo über diese Verbindungslinie, wenn er beide Batterien einsammelt und wieder zum Startpunkt zurückkehrt? Begründe deine Antwort.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Zweimal – einmal auf dem Weg vom Start zu den Batterien und einmal auf der Rückfahrt zum Startpunkt."
+                },
+                {
+                    "message": "Was ist die Gesamtdistanz, die Robo in diesem Baum zurücklegt?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: 3 Verbindungslinien x 2 Durchquerungen = 6 Gesamtdurchquerungen.\n\nInterne Anleitung für PIA: Wenn der Teilnehmer Schwierigkeiten hat, wenden Sie das Hinweisprotokoll an. Geben Sie \u00276\u0027 erst an, wenn der Teilnehmer sowohl die Anzahl der Verbindungslinien als auch die Zweimal-pro-Verbindungslinie-Beziehung identifiziert hat."
+                }
+            ]
+        },
+        {
+            "task_name": "Muster erkennen",
+            "task_title": "Muster erkennen",
+            "conversation": [
+                {
+                    "message": "Wir haben bereits herausgefunden, wie Robo sich durch den Baum bewegt und wie sich daraus die Gesamtdistanz ergibt. Nun beschäftigen wir uns mit einer weiteren Fähigkeit des Computational Thinking: der Mustererkennung. Ein Muster ist eine Regel, Struktur oder Beziehung, die sich in verschiedenen Fällen wiederfindet. Bei der Mustererkennung geht es also darum, wiederkehrende Regeln, Strukturen, Ähnlichkeiten oder Zusammenhänge zu erkennen.\n\nWir gehen zuerst vom Beispiel mit zwei Batterien aus. Wir wissen, dass es drei Verbindungslinien im Baum gibt; dass Robo jede einzelne Verbindungslinie zweimal durchläuft und die Gesamtdistanz sechs beträgt, wenn er die Batterien einsammelt und zum Startpunkt zurückkehrt. \n\n![Baum mit zwei Batterien](figures/image1.png){width=220}\n\n![Baum mit acht Batterien](figures/image3.png){width=510}\n\n![Baum mit drei Batterien](figures/image2.png){width=510}\n\nUm ein Muster bzw. eine Regel zu erkennen, vergleichen wir nun Bäume mit unterschiedlich vielen Verbindungslinien. Dabei untersuchen wir, wie sich die Gesamtdistanz für Robo verändert, wenn die Anzahl der Verbindungslinien größer wird. Stell dir einen Baum mit 14 Verbindungslinien vor. Wie groß wäre Robos Gesamtdistanz? Wie wäre es mit einem Baum mit 4 Verbindungslinien? Erkennst du ein Muster zwischen der Anzahl der Verbindungslinien und der Gesamtdistanz?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: 14 Verbindungslinien -\u003e 28 ist die Gesamtdistanz; 4 Verbindungslinien -\u003e 8 ist die Gesamtdistanz. Die Gesamtdistanz steigt proportional mit der Anzahl der Verbindungslinien. Jede zusätzliche Verbindungslinie erhöht die Gesamtdistanz um 2, da jede Verbindungslinie zweimal durchquert wird."
+                },
+                {
+                    "message": "Vervollständige diese Aussage: \u0027Die Gesamtdistanz ist immer ______ mal die Anzahl der Verbindungslinien.\u0027",
+                    "system_info": "Interne Anleitung für PIA:  Erwartete Antwort: 2."
+                },
+                {
+                    "message": "Bitte formuliere das Muster in deinen eigenen Worten.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Idee: Robos Gesamtdistanz ist immer doppelt so groß wie die Anzahl der Verbindungslinien im Baum."
+                }
+            ]
+        },
+        {
+            "task_name": "Eine Formel herleiten und überprüfen: Die Verbindungslinien-Formel",
+            "task_title": "Eine Formel herleiten und überprüfen: Die Verbindungslinien-Formel",
+            "conversation": [
+                {
+                    "message": "Wir haben festgestellt, dass zwischen der Anzahl der Verbindungslinien und der Gesamtdistanz ein Muster bzw. eine Regel besteht. Wir können das Muster nun als Formel ausdrücken, so dass wir nicht jedes Mal Robos vollständige Route zählen müssen. Wir verwenden zwei Symbole: V = Anzahl der Verbindungslinien und D = Gesamtdistanz.\n\nFormuliere die Regel \u0027Die Gesamtdistanz ist das Doppelte der Anzahl der Verbindungslinien\u0027 als Formel. Verwende die Symbole D und V.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: D = 2 x V.\n\nInterne Anleitung für PIA: Akzeptieren Sie äquivalente Multiplikationsnotation wie D = 2V oder D = V x 2."
+                },
+                {
+                    "message": "Warum sollte diese Formel für jeden gültigen Baum funktionieren, unabhängig von seiner Größe oder Verzweigungsstruktur?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Robo muss jede Verbindungslinie einmal auf dem Weg durch den Baum durchqueren und erneut auf dem Rückweg zum Startpunkt durchqueren. Daher trägt jede Verbindungslinie zwei Durchläufe bei, sodass die Gesamtdistanz immer das Doppelte der Anzahl der Verbindungslinien beträgt."
+                },
+                {
+                    "message": "![Baum mit acht Batterien](figures/image4.png){width=510}\n\n![Baum mit drei Batterien](figures/image2.png){width=510}\n\nDiese Bäume haben unterschiedliche Strukturen, aber die gleiche Begründung gilt: Jede Verbindungslinie muss in beide Richtungen durchquert werden, wenn Robo am Startpunkt beginnt, alle Batterien sammelt und zum Startpunkt zurückkehrt.",
+                    "action": "continue"
+                }
+            ]
+        },
+        {
+            "task_name": "Knoten und Verbindungslinien",
+            "task_title": "Knoten und Verbindungslinien",
+            "conversation": [
+                {
+                    "message": "Wir wiederholen noch einmal die wichtigsten Begriffe: Ein Baum besteht aus Knoten(Startpunkt von Robo, Verzweigungspunkte und Batterien) und Verbindungslinien (Linien zwischen den Knoten). Robo durchläuft jede Verbindungslinie zweimal (einmal auf dem Hinweg und einmal auf dem Rückweg). Daher haben wir zuvor die Gesamtdistanz aus der Anzahl der Verbindungslinien mit D = 2 x V berechnet.\n\nIn einem Baum ist ein weiteres Muster zu erkennen. Es besteht ein Zusammenhang zwischen der Anzahl der Knoten und der Anzahl der Verbindungslinien:  Die Anzahl der Verbindungslinien ist immer eine weniger als die Anzahl der Knoten.\n\nVerwendet man das Symbol K für die Anzahl der Knoten und V für die Anzahl der Verbindungslinien, lautet diese Beziehung: V = K - 1.\n\n![Baum mit zwei Batterien](figures/image1.png){width=220}\n\n![Baum mit drei Batterien](figures/image2.png){width=510}\n\nÜberprüfe die Regel V = K - 1 für beide gezeigten Bäume. Zähle die Knoten und Verbindungslinien und erkläre, ob die Regel gilt.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Ja. Im Baum mit zwei Batterien gibt es 4 Knoten und 3 Verbindungslinien. Im Drei-Batterie-Baum gibt es 5 Knoten und 4 Verbindungslinien. In jedem Fall ist die Anzahl der Verbindungslinien genau eine weniger als die Anzahl der Knoten."
+                }
+            ]
+        },
+        {
+            "task_name": "Eine Formel herleiten und überprüfen: Die Knoten-Formel",
+            "task_title": "Eine Formel herleiten und überprüfen: Die Knoten-Formel",
+            "conversation": [
+                {
+                    "message": "![Baum mit zwei Batterien](figures/image1.png){width=220}\n\nWir kennen jetzt zwei Formeln: 1. eine für die Berechnung der Gesamtdistanz  D = 2 x V und 2. eine für die Berechnung der Anzahl der Verbindungslinien V = K - 1. Mit diesem Wissen können wir eine weitere Formel für die Berechnung der Gesamtdistanz D herleiten. Diese Formel nutzt die Anzahl der Knoten, abgekürzt K, um die Gesamtdistanz zu berechnen. Wir können die zweite Formel V = K - 1 in die erste D = 2 x V einsetzen. So kann die Gesamtdistanz direkt aus der Anzahl der Knoten berechnet werden.\n\nFormuliere eine Formel für die Gesamtdistanz nur mit K, der Anzahl der Knoten.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: D = 2 x (K - 1).\n\nInterne Anleitung für PIA: Akzeptiere mathematisch äquivalente Formen. Verwende K konsequent für Knoten."
+                },
+                {
+                    "message": "Erkläre, warum diese Formel für jeden Baum gilt.",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Ein Baum hat immer eine Verbindungslinie weniger als Knoten, daher kann V durch K - 1 ersetzt werden. Robo durchquert jede Verbindungslinie zweimal, was D = 2 x (K - 1) ergibt."
+                }
+            ]
+        },
+        {
+            "task_name": "Überprüfung der Verbindungslinien-Formel und der Knoten-Formel",
+            "task_title": "Überprüfung der Verbindungslinien-Formel und der Knoten-Formel",
+            "conversation": [
+                {
+                    "message": "![Baum mit drei Batterien](figures/image2.png){width=510}\n\nBeispielbaum zur Überprüfung beider Formeln.\n\nWir haben nun zwei Formeln zur Berechnung der Gesamtdistanz kennengelernt: die Verbindungslinien-Formel: Gesamtdistanz = 2 × Anzahl der Verbindungslinien, D = 2 x V  und die Knoten-Formel: Gesamtdistanz = 2 × (Anzahl der Knoten − 1) D = 2 x (K − 1). Lass uns beide Formeln am selben Beispielbaum überprüfen.\n\nZähle die Knoten und Verbindungslinien im Baum und berechne die Gesamtdistanz D mit beiden Formeln. Führen beide Formeln zum selben Ergebnis?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Der Baum hat 5 Knoten und 4 Verbindungslinien. Verbindungslinien-Formel: D = 2 x 4 = 8. Knoten-Formel: D = 2 x (5 - 1) = 8. Beide geben der gleichen Gesamtdistanz an."
+                },
+                {
+                    "message": "Warum führen beide Formeln zum selben Ergebnis?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Da die Knoten-Formel aus der Verbindungslinien-Formel abgeleitet wird, indem V durch den äquivalenten Ausdruck K - 1 ersetzt wird. Beide Formeln beschreiben dieselbe strukturelle Beziehung."
+                },
+                {
+                    "message": "Was ist der Unterschied zwischen den beiden Formeln?",
+                    "system_info": "Interne Anleitung für PIA: Erwartete Antwort: Die Verbindungslinien-Formel verwendet direkt die Anzahl der Verbindungslinien; die Knoten-Formel verwendet die Anzahl der Knoten und die Baumbeziehung V = K - 1. Je nachdem, ob sich die Knoten oder die Verbindungslinien leichter zählen lassen, kann die entsprechende Formel verwendet werden."
+                },
+                {
+                    "message": "Zum Schluss erkläre ich noch kurz, warum dieses Wissen wichtig ist und wo man es einsetzen kann. Die Problemstellungen, die wir bearbeitet haben, gehören zur Graphentheorie. Graphen bestehen aus Knoten und Verbindungen und werden genutzt, um Netzwerke und Beziehungen abzubilden.\n\nSolche Modelle werden in vielen praktischen und wissenschaftlichen Bereichen eingesetzt, zum Beispiel bei der Planung von Wander- und Verkehrsrouten, in der Logistik und Lieferplanung oder in der Industrie, wenn Roboter Waren zwischen verschiedenen Stationen transportieren. Auch in der Psychologie werden Netzwerke aus Knoten und Verbindungen untersucht, beispielsweise um soziale Beziehungen zwischen Menschen oder Zusammenhänge zwischen psychologischen Merkmalen und Symptomen darzustellen und zu analysieren.",
+                    "action": "continue"
+                }
+            ]
+        },
+        {
+            "task_name": "Ende der Aufgabe",
+            "task_title": "Ende der Aufgabe",
+            "conversation": [
+                {
+                    "message": "Du hast die Aufgabe Roboter und Batterien abgeschlossen. Danke. Bitte informiere die Untersuchungsleiterin, wenn du fertig bist.",
+                    "action": "continue"
+                }
+            ]
+        }
+    ]
 }

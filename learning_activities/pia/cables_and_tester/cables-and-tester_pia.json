@@ -120,7 +120,7 @@
           "system_info":  "Interne Anleitung für PIA: Erwartete Antwort: Ein effizienter Plan ist: Kabel 1 an Tester A, Kabel 2 an Tester B, Kabel 3 ungetestet. Andere gleichwertige Pläne sind möglich, wenn sie das defekte Kabel eindeutig identifizieren."
         },
         {
-          "message":  "Nachdem die Testrunde durchgeführt wurde, können Tester A und B eine der unten angegebenen Ergebniskombinationen anzeigen. Wir haben auch hier ein logisches Zuordnungsmuster: Testplan + Ergebniskombination  geben Rückschluss auf das defekte Kabel. Gib für Zeile 1, 2 und 3 an, welches Kabel bei den jeweiligen ON/OFF Kombinationen das defekte ist.\n\nFür diese Tabelle verwenden wir den festen Beispielplan: Kabel 1 an Tester A, Kabel 2 an Tester B, Kabel 3 bleibt ungetestet. Gib für jede Zeile an, welches Kabel defekt ist.\n\n|  | Tester A mit Kabel 1 | Tester B mit Kabel 2 |\n| --- | --- | --- |\n| 1: Welches Kabel ist defekt? | ON | ON |\n| 2: Welches Kabel ist defekt? | OFF | ON |\n| 3: Welches Kabel ist defekt? | ON | OFF |",
+          "message":  "Nachdem die Testrunde durchgeführt wurde, können Tester A und B eine der unten angegebenen Ergebniskombinationen anzeigen. Wir haben auch hier ein logisches Zuordnungsmuster: Testplan + Ergebniskombination  geben Rückschluss auf das defekte Kabel. Gib für Zeile 1, 2 und 3 an, welches Kabel bei den jeweiligen ON/OFF Kombinationen das defekte ist.\n\nFür diese Tabelle verwenden wir den festen Beispielplan: Kabel 1 an Tester A, Kabel 2 an Tester B, Kabel 3 bleibt ungetestet. Gib für jede Zeile an, welches Kabel defekt ist.\n\n|  | Tester A mit Kabel 1 | Tester B mit Kabel 2 |\n| --- | --- | --- |\n| 1: Welches Kabel ist defekt? | ON | ON |\n| 2: Welches Kabel ist defekt? | OFF | ON |\n| 3: Welches Kabel ist defekt? | ON | OFF |\n\nDein Testplan kann möglicherweise auch von meinem Beispielsplan abweichen. ",
           "system_info":  "Interne Anleitung für PIA: Erwartete Anordnung: 1) ON/ON -\u003e Kabel 3; 2) OFF/ON -\u003e Kabel 1; 3) ON/OFF -\u003e Kabel 2."
         },
         {
@@ -178,7 +178,7 @@
       "task_title":  "Ende der Aufgabe",
       "conversation":  [
         {
-          "message":  "Du hast die Aufgabe „Kabel und Tester“ abgeschlossen. Danke. Bitte informiere die Untersuchungsleiterin, wenn du fertig bist.",
+          "message":  "Du hast die Lerneinheit „Kabel und Tester“ abgeschlossen. Danke.",
           "system_info":  "",
           "action":  "continue"
         }
